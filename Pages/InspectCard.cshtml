@@ -1,0 +1,8 @@
+@page
+@{ ViewData["Title"] = "Consultar cartón"; }
+<section id="inspect-card" class="panel">
+    <h1>Cartón de <span id="inspect-player-name"></span></h1>
+    <p>Vista de solo lectura: se resaltan las bolas sorteadas. Las marcas manuales del participante no se sincronizan.</p>
+    <p id="message" role="status">Cargando cartón…</p>
+    <div id="inspect-grid" class="card-grid" aria-label="Cartón del participante"></div>
+</section>

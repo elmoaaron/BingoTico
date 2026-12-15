@@ -1,0 +1,111 @@
+@page
+@{ ViewData["Title"] = "Partida"; }
+<div id="game">
+    <div class="game-heading">
+        <div><h1>Partida <span id="game-code"></span></h1><p id="player-count"></p></div>
+        <button id="copy-share" type="button">Copiar enlace para compartir</button>
+    </div>
+    <input id="share-link-fallback" readonly hidden aria-label="Enlace público para copiar manualmente" />
+    <div id="recovery-host" class="panel" hidden>
+        <h2>Enlace privado de anfitrión</h2>
+        <p>Es privado: quien lo tenga puede acceder a tu rol. Guardalo en un lugar seguro.</p>
+        <button id="toggle-recovery-host" type="button" aria-expanded="false" aria-controls="recovery-content-host">Mostrar enlace de anfitrión</button>
+        <div id="recovery-content-host" hidden>
+            <input id="recovery-link-host" readonly aria-label="Enlace de recuperación del anfitrión" />
+            <button id="copy-recovery-host" type="button">Copiar enlace de anfitrión</button>
+        </div>
+    </div>
+    <div id="recovery-player" class="panel" hidden>
+        <h2>Enlace privado de participante</h2>
+        <p>Es privado: quien lo tenga puede acceder a tu cartón. Guardalo en un lugar seguro.</p>
+        <button id="toggle-recovery-player" type="button" aria-expanded="false" aria-controls="recovery-content-player">Mostrar enlace de participante</button>
+        <div id="recovery-content-player" hidden>
+            <input id="recovery-link-player" readonly aria-label="Enlace de recuperación del participante" />
+            <button id="copy-recovery-player" type="button">Copiar enlace de participante</button>
+        </div>
+    </div>
+    <p id="message" role="alert"></p>
+    <div class="columns">
+        <section class="panel board">
+            <h2>Bola actual</h2>
+            <div class="tombola" id="tombola" aria-hidden="true">
+                <div class="tombola-cage">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="tombola-stand"></div>
+            </div>
+            <div id="current-ball" class="ball" aria-live="polite">—</div>
+            <p id="saying"></p>
+            <p id="winner" role="status"></p>
+            <div id="host-controls" hidden>
+                <button id="draw" type="button">Sacar bola</button>
+                <details class="participation-details">
+                    <summary>Cartones conectados</summary>
+                    <p id="presence-status" role="status">Conectando…</p>
+                    <ul id="connected-players" class="connected-players"></ul>
+                </details>
+                <details class="participation-details" id="inspect-details">
+                    <summary>Consultar cartón de participante</summary>
+                    <form id="inspect-form" asp-page="/InspectCard" method="get" target="_blank">
+                        <input id="inspect-game-code" name="code" type="hidden" />
+                        <label for="inspect-player-code">Código de participación</label>
+                        <input id="inspect-player-code" name="player" maxlength="32" minlength="32"
+                               pattern="[0-9A-Fa-f]{32}" required autocomplete="off" />
+                        <button type="submit">Ver cartón en otra pestaña</button>
+                    </form>
+                </details>
+            </div>
+            <h3>Historial de números</h3>
+            <p id="draw-count" aria-live="polite">0 de 75 bolas sorteadas</p>
+            <table id="number-board" class="number-board" aria-label="Números del bingo y su estado">
+                <thead><tr>@foreach (var letter in "BINGO") { <th scope="col">@letter</th> }</tr></thead>
+                <tbody>
+                    @for (var row = 0; row < 15; row++)
+                    {
+                        <tr>
+                            @for (var column = 0; column < 5; column++)
+                            {
+                                var number = column * 15 + row + 1;
+                                <td data-number="@number" aria-label="@($"{"BINGO"[column]}-{number}: pendiente")">@number</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p>✓ indica que la bola ya salió.</p>
+            <h3>Orden de salida</h3>
+            <div id="history" class="history"></div>
+            <button id="tombola-sound" type="button" aria-pressed="false">Activar sonido de tómbola</button>
+            <p id="tombola-sound-status" role="status"></p>
+            <button id="voice" type="button" aria-pressed="false" disabled>Activar voz</button>
+            <div class="voice-picker">
+                <label for="voice-select">Voz del navegador</label>
+                <select id="voice-select" disabled aria-describedby="voice-status">
+                    <option value="">Buscando voces…</option>
+                </select>
+                <p id="voice-status" role="status" aria-live="polite">Buscando voces disponibles…</p>
+            </div>
+        </section>
+        <section class="panel">
+            <div id="join-controls" hidden>
+                <h2>Sumate al juego</h2>
+                <form id="join-form">
+                    <label for="name">Tu nombre</label>
+                    <input id="name" maxlength="60" required />
+                    <button type="submit">Obtener mi cartón</button>
+                </form>
+            </div>
+            <div id="player-controls" hidden>
+                <h2>Cartón de <span id="player-name"></span></h2>
+                <details class="participation-details" id="participation-details">
+                    <summary>Código de participación para el anfitrión</summary>
+                    <label for="participation-code">Código de participación</label>
+                    <input id="participation-code" readonly />
+                    <button id="copy-participation-code" type="button">Copiar código de participación</button>
+                </details>
+                <p id="mark-instructions">Marcá tus números. La validación usa las bolas sorteadas por el servidor.</p>
+                <div id="card" class="card-grid"></div>
+            </div>
+        </section>
+    </div>
+</div>

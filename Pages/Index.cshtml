@@ -1,0 +1,17 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Inicio"; }
+<section class="hero">
+    <h1>¡Juguemos bingo, pura vida!</h1>
+    <p>Creá una partida o ingresá con el código que te compartieron.</p>
+    <button id="create">Crear partida como anfitrión</button>
+</section>
+<section class="panel">
+    <h2>Entrar a una partida</h2>
+    <form id="open-game">
+        <label for="code">Código de partida</label>
+        <input id="code" maxlength="8" required autocomplete="off" />
+        <button type="submit">Abrir partida</button>
+    </form>
+</section>
+<p id="message" role="alert"></p>

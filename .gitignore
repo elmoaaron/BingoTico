@@ -1,0 +1,42 @@
+# Dependencias
+node_modules/
+
+# Compilaciones y publicaciones
+bin/
+obj/
+publish/
+publish-*/
+/publish.zip
+/publish-*.zip
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Datos locales de la aplicación
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos temporales
+*.log
+*.tmp
+*.swp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IIS y herramientas locales
+.config/
+.secrets/

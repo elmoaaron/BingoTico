@@ -1,0 +1,32 @@
+@using Microsoft.AspNetCore.Antiforgery
+@inject IAntiforgery Antiforgery
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    <base href="@Url.Content("~/")" />
+    <title>@ViewData["Title"] - Bingo Tico</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a asp-page="/Index">🎱 Bingo Tico</a>
+            <div class="theme-picker">
+                <label for="theme">Tema</label>
+                <select id="theme">
+                    <option value="light">Claro</option>
+                    <option value="dark">Oscuro</option>
+                    <option value="christmas">Navideño</option>
+                </select>
+                <span id="theme-message" role="status"></span>
+            </div>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+    <script src="~/js/signalr.min.js"></script>
+    <script src="~/js/app.js" asp-append-version="true" defer></script>
+</body>
+</html>
